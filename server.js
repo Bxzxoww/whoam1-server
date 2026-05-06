@@ -1,7 +1,8 @@
 const WebSocket = require('ws');
 
 
-const SECRET_KEY = "estaclaveesfalsaxdddddlarealestaprotegidanoestoytontocff";
+const SECRET_KEY = process.env.SECRET_KEY;
+if (!SECRET_KEY) { console.error('SECRET_KEY no definida'); process.exit(1); }
 
 
 const PORT = process.env.PORT || 8080;
